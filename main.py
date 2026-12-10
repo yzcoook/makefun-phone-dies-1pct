@@ -17,6 +17,13 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(JOKE)
+    # Verify what actually landed on disk: non-blank, single line,
+    # 1-140 chars, and byte-identical to the joke above.
+    with open("/output/entry.txt", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == JOKE, "entry.txt does not match the joke"
+    assert written.strip(), "entry.txt must not be blank"
+    assert "\n" not in written and 1 <= len(written) <= 140
 
 
 if __name__ == "__main__":
